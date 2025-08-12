@@ -1,0 +1,73 @@
+package com.Learning;
+
+import java.util.Arrays;
+import java.util.List;
+
+import com.Learning.Car.Builder;
+
+public class MainClassRunner {
+
+	public static void main(String[] args) {
+
+		singleTonMethod();
+		System.out.println("+++++++++++++++++++++++++");
+		factoryMethod();
+		System.out.println("++++++++++++++++++++");
+		builderMethod();
+		System.out.println("++++++++++++++++++++");
+		abstractFactory("Mac12");
+
+	}
+
+	public static void singleTonMethod(){
+		SingleTonClass singleTonClass1=SingleTonClass.getInstance();
+		System.out.println(singleTonClass1);
+		SingleTonClass singleTonClass2=SingleTonClass.getInstance();
+		System.out.println(singleTonClass2);
+		System.out.println(singleTonClass2==singleTonClass1);
+
+	}
+
+	public static void factoryMethod(){
+		FactoryClass factoryClass=new FactoryClass();
+		factoryClass.factoryClass("cricle");
+
+		Shape s=factoryClass.factoryClass("cricle");
+		s.draw();
+		System.out.println(factoryClass.factoryClass("triangle"));
+	Shape s1=factoryClass.factoryClass("triangle");
+	s1.draw();
+		
+	}
+
+	
+	public static void builderMethod(){
+
+		BuilderCar c=new BuilderCar.Builder().setDoorNo(4).setName("BMW").setPaintColor("Blue").build();
+		BuilderCar c1=new BuilderCar.Builder().setDoorNo(4).setName("BMW").setPaintColor("Blue").build();
+	System.out.println(c);
+	System.out.println(c1);
+	}
+
+
+public static void abstractFactory(String optype) {
+	
+	
+	Factoryaclass factoryaclass = null;
+	String os=optype;
+	if(os.equalsIgnoreCase("Window")) {
+		factoryaclass=new WindowsFactory();
+	}else if(os.equalsIgnoreCase("Mac")) {
+		factoryaclass=new MacFactory();
+	}else {
+		 throw new IllegalArgumentException("Invalid shape type: " + os);
+	}
+	
+	
+	AbstractFactoryClass fac=new AbstractFactoryClass(factoryaclass);
+	
+}
+}
+
+
+

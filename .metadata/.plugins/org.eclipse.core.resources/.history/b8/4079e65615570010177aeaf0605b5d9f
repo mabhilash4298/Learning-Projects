@@ -1,0 +1,56 @@
+package com.Learning.streams;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+public class StreamMainRunnerClass {
+
+	public static void main(String[] args) {
+		filterStream();
+		
+		
+		
+	}
+	
+	
+	public static void filterStream() {
+		
+		List<Integer> list=Arrays.asList(1,3,5,6,8,1,9,0,1,6,10);
+		/*
+		 * print the List by filtering the data
+		 */
+		
+		list.stream().filter(n->n<5).forEach(n->System.out.println(n));
+		/*
+		 * after filter collecting the Data in the Collection
+		 */
+		List<Integer> list2= list.stream().filter(n->n<5).collect(Collectors.toList());
+		System.out.println(list2);
+		
+		
+	}
+
+	
+//    List<String> items = Arrays.asList("apple", "banana", "apple", "orange", "banana", "apple");
+//    
+//	items.stream()
+//            .collect(Collectors.groupingBy(
+//                item -> item,
+//                Collectors.counting()
+//            )).entrySet().stream().filter(n->n.getValue()>1).forEach(n->System.out.println(n.getKey()+"   "+n.getValue()));
+//	
+////	System.out.println(countMap);
+////	
+////	Set<Entry<String, Long>> entry=countMap.entrySet();
+////	
+////	for(Entry<String, Long> e:entry) {
+////		if(e.getValue()>1) {
+////			System.out.println(e.getKey()+"   "+e.getValue());
+////		}
+////		
+////	}
+}

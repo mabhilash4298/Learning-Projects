@@ -1,0 +1,16 @@
+package com.Learning.Learning;
+
+public class LearningAssessment {
+
+	public static void main(String[] args) {
+		
+		Book b=new Book();
+		System.out.println(b.getPage());
+		
+	}
+
+	
+}
+
+
+}
